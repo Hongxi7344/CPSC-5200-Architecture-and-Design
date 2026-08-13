@@ -1,0 +1,95 @@
+// Note: this is not a valid java file, it's just a code snippet, you may need to create multiple java files and put them in a project to successfully run this code.
+// Base class for all employees
+public abstract class Employee {
+    private String name;           // Encapsulation: private fields
+    private int id;
+
+    protected double salary;       // Protected visibility for subclasses
+
+    public Employee(String name, int id) {  // Constructor
+        this.name = name;
+        this.id = id;
+    }
+
+    public String getName() {      // Getter
+        return name;
+    }
+
+    public abstract double calculateBonus();  // Abstract method
+}
+
+// Subclass for Manager
+public class Manager extends Employee {
+    private double bonusRate;       // Specific to Manager
+
+    public Manager(String name, int id, double salary, double bonusRate) {
+        super(name, id);
+        this.salary = salary;       // Access protected field
+        this.bonusRate = bonusRate;
+    }
+
+    @Override
+    public double calculateBonus() {
+        return salary * bonusRate;  // Implementing abstract method
+    }
+}
+
+// Interface for tasks
+public interface TaskAssignable {
+    void assignTask(String task);  // Dependency Inversion: Abstraction
+}
+
+// Separate class for Team
+public class Team {
+    private String teamName;
+    private List<Employee> members;   // Composition: Team has members
+
+    public Team(String teamName) {
+        this.teamName = teamName;
+        this.members = new ArrayList<>();
+    }
+
+    public void addMember(Employee employee) {
+        members.add(employee);
+    }
+
+    public List<Employee> getMembers() {
+        return members;
+    }
+}
+
+// Subclass for Developer
+public class Developer extends Employee implements TaskAssignable {
+    private String programmingLanguage;
+
+    public Developer(String name, int id, double salary, String programmingLanguage) {
+        super(name, id);
+        this.salary = salary;
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    @Override
+    public double calculateBonus() {
+        return salary * 0.10;  // Different bonus logic
+    }
+
+    @Override
+    public void assignTask(String task) {
+        System.out.println(getName() + " is assigned to: " + task);
+    }
+}
+
+// Test class
+public class Main {
+    public static void main(String[] args) {
+        Manager manager = new Manager("Alice", 101, 100000, 0.15);
+        Developer developer = new Developer("Bob", 102, 80000, "Java");
+
+        Team team = new Team("Project A");
+        team.addMember(manager);
+        team.addMember(developer);
+
+        manager.calculateBonus();
+        developer.assignTask("Implement feature X");
+    }
+}
